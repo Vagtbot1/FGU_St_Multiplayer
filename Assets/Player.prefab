@@ -115,7 +115,7 @@ MonoBehaviour:
   Ownership: 0
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -137,6 +137,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
   moveSpeed: 20
+  gravity: -9.81
+  jumpForce: 5
 --- !u!114 &2328725077290034871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,8 +262,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5894726261380894494}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2534013, y: 0.000000119196926, z: -0.000000031223763, w: 0.9673613}
-  m_LocalPosition: {x: 0, y: 2.2500002, z: -4}
+  m_LocalRotation: {x: 0.15212338, y: -8.872948e-10, z: 1.3656563e-10, w: 0.98836154}
+  m_LocalPosition: {x: 0, y: 2.4056463, z: -7.6297355}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -329,8 +331,8 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  OrbitStyle: 1
-  Radius: 5
+  OrbitStyle: 0
+  Radius: 8
   Orbits:
     Top:
       Radius: 2
@@ -356,7 +358,7 @@ MonoBehaviour:
   VerticalAxis:
     Value: 17.5
     Center: 17.5
-    Range: {x: -10, y: 45}
+    Range: {x: -10, y: 85}
     Wrap: 0
     Recentering:
       Enabled: 0
@@ -458,7 +460,7 @@ MonoBehaviour:
         LegacyInput: 
         LegacyGain: 1
         CancelDeltaTime: 0
-      InputValue: 0
+      InputValue: -0
       Driver:
         AccelTime: 0.2
         DecelTime: 0.2
@@ -471,7 +473,7 @@ MonoBehaviour:
         LegacyInput: 
         LegacyGain: 1
         CancelDeltaTime: 0
-      InputValue: 0
+      InputValue: -0
       Driver:
         AccelTime: 0
         DecelTime: 0

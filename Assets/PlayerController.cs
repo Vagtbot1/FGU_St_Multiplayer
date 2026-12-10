@@ -5,6 +5,9 @@ using Unity.Netcode.Components;
 public class PlayerController : NetworkBehaviour
 {
     public float moveSpeed;
+    public float gravity = -9.81f;
+    public float jumpForce = 5f;
+    private float verticalVelocity;
     private CharacterController characterController;
     private void Start()
     {
@@ -31,8 +34,34 @@ public class PlayerController : NetworkBehaviour
         forward.Normalize();
         right.Normalize();
 
+       
+        
         Vector3 moveDirection = forward * input. z+  right * input.x;
+        
+       
+
+        if (characterController.isGrounded)
+        {
+            verticalVelocity = -2f;
+        }
+       else
+        {
+            verticalVelocity += gravity * Time.deltaTime;
+
+            Mathf.Clamp(verticalVelocity, -1000f, 1000f);
+        }
+
+
+
+        moveDirection.y = verticalVelocity;
+        
+
+        
         characterController.Move(moveDirection * moveSpeed * Time.deltaTime);
+
+
+
+
 
     }
 }
