@@ -18,6 +18,17 @@ public class PlayerController : NetworkBehaviour
         Vector3 input = new Vector3(horizontal, 0, vertical);
         input = Vector3.ClampMagnitude(input, 1f);
 
-        characterController.Move(input * moveSpeed * Time.deltaTime);
+        
+
+        Camera mainCamera = Camera.main;
+
+        Vector3 forward = mainCamera.transform.forward;
+        Vector3 right = mainCamera.transform.right;
+
+        forward.Normalize();
+        right.Normalize();
+
+        Vector3 moveDirection = forward * input. z+  right * input.x;
+        characterController.Move(moveDirection * moveSpeed * Time.deltaTime);
     }
 }
