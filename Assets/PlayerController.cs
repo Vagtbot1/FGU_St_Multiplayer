@@ -25,10 +25,14 @@ public class PlayerController : NetworkBehaviour
         Vector3 forward = mainCamera.transform.forward;
         Vector3 right = mainCamera.transform.right;
 
+        forward.y = 0f;
+        right.y = 0f;
+
         forward.Normalize();
         right.Normalize();
 
         Vector3 moveDirection = forward * input. z+  right * input.x;
         characterController.Move(moveDirection * moveSpeed * Time.deltaTime);
+
     }
 }
