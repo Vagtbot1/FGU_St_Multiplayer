@@ -37,12 +37,19 @@ public class PlayerController : NetworkBehaviour
        
         
         Vector3 moveDirection = forward * input. z+  right * input.x;
-        
-       
+
+
+   
+
+
 
         if (characterController.isGrounded)
         {
             verticalVelocity = -2f;
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                verticalVelocity = jumpForce;
+            }
         }
        else
         {
