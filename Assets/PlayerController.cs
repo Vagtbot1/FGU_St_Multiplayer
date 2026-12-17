@@ -9,10 +9,35 @@ public class PlayerController : NetworkBehaviour
     public float jumpForce = 5f;
     private float verticalVelocity;
     private CharacterController characterController;
+   
+    [SerializeField] private GameObject characterCamra;
+    
+    
+
+    private void Awake()
+    {
+      
+        characterCamra.SetActive(false); 
+
+    }
+
+
+
     private void Start()
     {
         characterController = GetComponent<CharacterController>();
     }
+
+    public override void OnNetworkSpawn()
+    {
+        characterCamra.SetActive(IsOwner);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        characterCamra.SetActive(false);
+    }
+
     private void Update()
     {
         float horizontal = Input.GetAxisRaw("Horizontal");

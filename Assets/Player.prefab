@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 8309663614045027463}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -139,6 +139,7 @@ MonoBehaviour:
   moveSpeed: 20
   gravity: -9.81
   jumpForce: 5
+  characterCamra: {fileID: 0}
 --- !u!114 &2328725077290034871
 MonoBehaviour:
   m_ObjectHideFlags: 0
